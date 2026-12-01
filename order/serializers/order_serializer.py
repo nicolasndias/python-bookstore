@@ -19,7 +19,7 @@ class OrderSerializer(serializers.ModelSerializer):
         extra_kwargs = {'product': {'required': False}}
     
     def create(self, validated_data):
-        product_data =  validated_data.pop('products_id')
+        product_data = validated_data.pop('products_id')
         user_data = validated_data.pop('user')
 
         order = Order.objects.create(user=user_data)
